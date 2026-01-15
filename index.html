@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Odyssey 2026 - JavaScript Mastery Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header glass-card">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Code Odyssey 2026</h1>
+                    <p>JavaScript Mastery Journey</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="daysCompleted">0</div>
+                    <div class="stat-label">Days Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="progressPercent">0%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="teamMembers">3</div>
+                    <div class="stat-label">Crew Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="challengesSolved">0</div>
+                    <div class="stat-label">Challenges</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Progress Card -->
+                <div class="glass-card">
+                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Journey Progress</h3>
+                    <div class="progress-ring">
+                        <svg class="ring-circle" width="120" height="120" viewBox="0 0 120 120">
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="var(--primary)" />
+                                    <stop offset="100%" stop-color="var(--secondary)" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="ring-background" cx="60" cy="60" r="50" />
+                            <circle class="ring-progress" cx="60" cy="60" r="50" />
+                        </svg>
+                        <div class="ring-center">
+                            <div class="ring-percent" id="progressPercentRing">0%</div>
+                            <div class="ring-label">Complete</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Card -->
+                <div class="glass-card">
+                    <h3 class="card-title"><i class="fas fa-users"></i> Your Crew</h3>
+                    <div class="team-members" id="teamList">
+                        <!-- Team members will be loaded here -->
+                    </div>
+                    <button class="btn btn-primary" id="addMemberBtn" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-user-plus"></i> Add Crew Member
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="glass-card">
+                    <h3 class="card-title"><i class="fas fa-trophy"></i> Achievements</h3>
+                    <div id="achievementsList">
+                        <div class="achievement-item shimmer" style="padding: 15px; border-radius: 12px; margin-bottom: 10px; background: rgba(0, 212, 255, 0.1);">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-star" style="color: var(--warning);"></i>
+                                <span>First Week Complete!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Content Header -->
+                <div class="content-header">
+                    <h2 style="font-size: 24px; font-weight: 700;">Training Phases</h2>
+                    <div class="phase-nav">
+                        <button class="phase-nav-btn" id="filterAllBtn">
+                            <i class="fas fa-layer-group"></i> All Phases
+                        </button>
+                        <button class="phase-nav-btn" id="filterCurrentBtn">
+                            <i class="fas fa-play-circle"></i> Current
+                        </button>
+                        <button class="phase-nav-btn" id="filterCompletedBtn">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phases Container -->
+                <div class="phases-container" id="phasesContainer">
+                    <!-- Phases will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Template -->
+    <div class="modal" id="dayDetailsModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="dayDetailsContent">
+                <!-- Day details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div class="modal" id="addMemberModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeAddMemberModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 style="margin-bottom: 30px; font-size: 28px; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <i class="fas fa-user-astronaut"></i> Add Crew Member
+            </h2>
+            <div style="margin-bottom: 30px;">
+                <input type="text" id="newMemberName" placeholder="Enter crew member name" 
+                       style="width: 100%; padding: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 16px; color: var(--text-primary); font-size: 16px;">
+            </div>
+            <button class="btn btn-primary" id="confirmAddMemberBtn" style="width: 100%; padding: 20px; font-size: 16px;">
+                <i class="fas fa-rocket"></i> Launch Crew Member
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="notification-text">
+                <div class="notification-title" id="notificationTitle">Success!</div>
+                <div class="notification-message" id="notificationMessage">Operation completed successfully.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
